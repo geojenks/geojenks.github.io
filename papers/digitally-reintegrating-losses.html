@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Built by tools/build_paper_pages.py: edit that script, not this file. -->
+  <title>Digitally Reintegrating Losses in Heritage Embroidery with Model-Independent Stitch Priors and Surface-Normal Verification — George Jenkinson</title>
+  <meta name="description" content="Jenkinson GP, Aure Calvet X. Digitally Reintegrating Losses in Heritage Embroidery with Model-Independent Stitch Priors and Surface-Normal Verification. Eurographics Workshop on Graphics and Cultural Heritage (GCH 2026), 2026. DOI 10.2312/gch.20261012. Open access PDF.">
+  <link rel="canonical" href="https://geojenks.github.io/papers/digitally-reintegrating-losses.html">
+
+  <!-- Bibliographic tags read by Google Scholar -->
+  <meta name="citation_title" content="Digitally Reintegrating Losses in Heritage Embroidery with Model-Independent Stitch Priors and Surface-Normal Verification">
+  <meta name="citation_author" content="Jenkinson, George P.">
+  <meta name="citation_author" content="Aure Calvet, Xavier">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Eurographics Workshop on Graphics and Cultural Heritage (GCH 2026)">
+  <meta name="citation_publisher" content="The Eurographics Association">
+  <meta name="citation_doi" content="10.2312/gch.20261012">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://geojenks.github.io/papers/digitally-reintegrating-losses.html">
+  <meta name="citation_pdf_url" content="https://geojenks.github.io/papers/gch20261012.pdf">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="../a11y.css">
+  <script src="../a11y.js"></script>
+</head>
+<body>
+
+  <header class="page-header">
+    <a href="../index.html">← George Jenkinson</a>
+    <span class="sep">/</span>
+    <a href="../publications.html">Publications</a>
+  </header>
+
+  <main class="paper">
+
+    <h1>Digitally Reintegrating Losses in Heritage Embroidery with Model-Independent Stitch Priors and Surface-Normal Verification</h1>
+    <p class="authors">George P. Jenkinson, Xavier Aure Calvet</p>
+    <p class="venue">Eurographics Workshop on Graphics and Cultural Heritage (GCH 2026). Editors R. Pintus and C. Bosch. The Eurographics Association, 2026.<br>
+      DOI: <a href="https://doi.org/10.2312/gch.20261012">10.2312/gch.20261012</a></p>
+
+    <div class="actions">
+      <a class="primary" href="gch20261012.pdf">Download PDF (4 MB)</a>
+      <a href="https://geojenks.github.io/digitally-reintegrating-losses/">Project page, code and demos</a>
+      <a href="https://doi.org/10.2312/gch.20261012">Publisher&#x27;s page (Eurographics Digital Library)</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <p>Embroidered heritage textiles commonly survive with losses: regions where thread has worn, broken, or been removed, leaving the ground fabric or earlier working exposed. Physical reintegration of such losses is slow, costly, and in many cases ethically precluded; yet a credible image of the intact object is valuable for conservation planning, interpretation, and public engagement. We present a workflow for digital reintegration of losses in embroidered textiles that is deliberately independent of any single generative model. Lightweight low-rank adapters (LoRAs) — small add-on modules used to teach an existing model a specific visual concept — are trained to encode individual stitch structures (satin stitch, French knot, and silk purl) from photographic crops of 17th-century English embroideries in the collection of The Holburne Museum, Bath, and are deployed on the inpainting or instruction-edit variants of four contemporary image-generation model families. Because a faithful fill should reproduce the craft surface structure of a stitch type rather than the exact thread positions of the lost original, we verify fills in surface-normal space (as maps of surface orientation, not colour): a monocular normal estimator (Marigold) fine-tuned on 11,813 PS normal map tiles of the same corpus converts each generated fill to a normal map, from which seven training-free surface descriptors are computed and compared using a difference score (Mahalanobis distance) to the descriptor cloud of real stitches of the prescribed type. On synthetic losses cut into intact held-out tiles, fills produced without the stitch LoRA drift steadily away from the real-stitch cloud as the loss grows, while fills produced with the LoRA remain close to the distribution of real embroidery at all scales, across all six model variants and all three stitch types evaluated. The workflow requires no architecture-specific components, runs end-to-end on a single consumer GPU, and is designed to be robust to the rapid churn of the underlying generative models.</p>
+
+    <h2>How to cite</h2>
+    <p class="cite">Jenkinson, G. P., &amp; Aure Calvet, X. (2026). Digitally Reintegrating Losses in Heritage Embroidery with Model-Independent Stitch Priors and Surface-Normal Verification. In <em>Eurographics Workshop on Graphics and Cultural Heritage</em>. The Eurographics Association. https://doi.org/10.2312/gch.20261012</p>
+
+    <p class="small">© 2026 The Authors. Published by Eurographics, the European Association for Computer Graphics, as an open access article under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>. The PDF here is the authors' final camera-ready version, with its images compressed to make the file smaller; the text is the same. The full-resolution published version is on the publisher's page.</p>
+
+  </main>
+
+</body>
+</html>
