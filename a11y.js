@@ -41,6 +41,9 @@
   var FONT_CSS = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap';
 
   var root = document.documentElement;
+  // Folder this script is served from (the site root), so the link to the
+  // accessibility statement also works from pages in subfolders such as papers/.
+  var SITE_ROOT = document.currentScript ? document.currentScript.src.replace(/[^\/]*$/, '') : '';
   var themed = !!document.querySelector('link[rel~="stylesheet"][href*="theme.css"]');
 
   // ------------------------------------------------------------------ preferences
@@ -232,7 +235,7 @@
     var reset = el('button', { type: 'button', 'class': 'a11y-reset' }, 'Reset all');
     panel.appendChild(reset);
     var foot = el('p', { 'class': 'a11y-note' }, 'These settings are saved in this browser only. ');
-    foot.appendChild(el('a', { href: 'accessibility.html' }, 'About accessibility on this site'));
+    foot.appendChild(el('a', { href: SITE_ROOT + 'accessibility.html' }, 'About accessibility on this site'));
     panel.appendChild(foot);
     var status = el('p', { 'class': 'a11y-sr', role: 'status' });
     panel.appendChild(status);
