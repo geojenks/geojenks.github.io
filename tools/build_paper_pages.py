@@ -21,6 +21,9 @@ OUT = os.path.join(ROOT, "papers")
 
 BRISTOL = "https://research-information.bris.ac.uk/en/publications/"
 CC_BY = '<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>'
+IEEE_AAM_NOTE = ("The published version is © IEEE. The PDF here is the accepted manuscript, which the University of Bristol "
+                 "released under the " + CC_BY + "; its images are compressed to make the file smaller. "
+                 "The published version is on the publisher's page.")
 
 PAPERS = [
     {
@@ -35,7 +38,7 @@ PAPERS = [
         "year": "2026",
         "doi": "10.2312/gch.20261012",
         "pdf": "gch20261012.pdf",
-        "pdf_label": "Download PDF (4 MB)",
+        "pdf_label": "Download PDF (3.9 MB)",
         "links": [
             ("Project page, code and demos", SITE + "/digitally-reintegrating-losses/"),
             ("Publisher's page (Eurographics Digital Library)", "https://doi.org/10.2312/gch.20261012"),
@@ -44,7 +47,7 @@ PAPERS = [
             "Embroidered heritage textiles commonly survive with losses: regions where thread has worn, broken, or been removed, leaving the ground fabric or earlier working exposed. Physical reintegration of such losses is slow, costly, and in many cases ethically precluded; yet a credible image of the intact object is valuable for conservation planning, interpretation, and public engagement. We present a workflow for digital reintegration of losses in embroidered textiles that is deliberately independent of any single generative model. Lightweight low-rank adapters (LoRAs) — small add-on modules used to teach an existing model a specific visual concept — are trained to encode individual stitch structures (satin stitch, French knot, and silk purl) from photographic crops of 17th-century English embroideries in the collection of The Holburne Museum, Bath, and are deployed on the inpainting or instruction-edit variants of four contemporary image-generation model families. Because a faithful fill should reproduce the craft surface structure of a stitch type rather than the exact thread positions of the lost original, we verify fills in surface-normal space (as maps of surface orientation, not colour): a monocular normal estimator (Marigold) fine-tuned on 11,813 PS normal map tiles of the same corpus converts each generated fill to a normal map, from which seven training-free surface descriptors are computed and compared using a difference score (Mahalanobis distance) to the descriptor cloud of real stitches of the prescribed type. On synthetic losses cut into intact held-out tiles, fills produced without the stitch LoRA drift steadily away from the real-stitch cloud as the loss grows, while fills produced with the LoRA remain close to the distribution of real embroidery at all scales, across all six model variants and all three stitch types evaluated. The workflow requires no architecture-specific components, runs end-to-end on a single consumer GPU, and is designed to be robust to the rapid churn of the underlying generative models.",
         ],
         "cite": "Jenkinson, G. P., &amp; Aure Calvet, X. (2026). Digitally Reintegrating Losses in Heritage Embroidery with Model-Independent Stitch Priors and Surface-Normal Verification. In <em>Eurographics Workshop on Graphics and Cultural Heritage</em>. The Eurographics Association. https://doi.org/10.2312/gch.20261012",
-        "note": "© 2026 The Authors. Published by Eurographics, the European Association for Computer Graphics, as an open access article under the " + CC_BY + ". The PDF here is the authors' final camera-ready version, with its images compressed to make the file smaller; the text is the same. The full-resolution published version is on the publisher's page.",
+        "note": "© 2026 The Authors. Published by Eurographics, the European Association for Computer Graphics, as an open access article under the " + CC_BY + ". The PDF here is the published version, with its images compressed to make the file smaller; the text is unchanged. The full-resolution version is on the publisher's page.",
     },
     {
         "slug": "tactile-embroidery-reproduction",
@@ -80,15 +83,17 @@ PAPERS = [
         "date": "2025/05",
         "year": "2025",
         "doi": "10.1109/LRA.2025.3558655",
+        "pdf": "coil-tac.pdf",
+        "pdf_label": "Download accepted manuscript (2.9 MB)",
         "links": [
-            ("Free accepted manuscript (University of Bristol)", BRISTOL + "coil-tac-coiled-capacitor-mechanism-with-liquid-metal-for-tactile/"),
+            ("University of Bristol repository record", BRISTOL + "coil-tac-coiled-capacitor-mechanism-with-liquid-metal-for-tactile/"),
             ("Publisher's page (IEEE Xplore)", "https://doi.org/10.1109/LRA.2025.3558655"),
         ],
         "abstract": [
             "Exploiting the high conductivity and fluidity of liquid metal, Coil-Tac is a soft transduction mechanism based on measuring change in capacitance as a flowable liquid metal core moves within a conductive helical coil. Using finite difference methods, a model is derived that estimates the response of Coil-Tac with various coil pitches to within 0.0502 pF of our experimental results in the range of 0–2.5 pF, corresponding to a lateral liquid metal movement of up to 35 mm. The Coil-Tac mechanism is demonstrated to be capable of oscillatory tactile sensing at 5 Hz and touch location estimation when coupled to a soft interface. The mechanism coupled with the interface is sensitive enough to locate the centre of the contact to within 0.23 mm, and estimate the incident angle between the axis of the dome and a flat surface to within 0.53°.",
         ],
         "cite": "Jenkinson, G. P., Conn, A. T., &amp; Tzemanaki, A. (2025). Coil-Tac: Coiled Capacitor Mechanism With Liquid Metal for Tactile Sensing. <em>IEEE Robotics and Automation Letters</em>, 10(5), 5194–5200. https://doi.org/10.1109/LRA.2025.3558655",
-        "note": "The published version is © IEEE. The University of Bristol's repository holds the accepted manuscript, free to read.",
+        "note": IEEE_AAM_NOTE,
     },
     {
         "slug": "braille-tip",
@@ -102,15 +107,17 @@ PAPERS = [
         "date": "2024/09/01",
         "year": "2024",
         "doi": "10.1109/BioRob60516.2024.10719951",
+        "pdf": "braille-tip.pdf",
+        "pdf_label": "Download accepted manuscript (0.8 MB)",
         "links": [
-            ("Free accepted manuscript (University of Bristol)", BRISTOL + "braille-tip-structured-small-footprint-tactile-sensor-for-high-ac/"),
+            ("University of Bristol repository record", BRISTOL + "braille-tip-structured-small-footprint-tactile-sensor-for-high-ac/"),
             ("Publisher's page (IEEE Xplore)", "https://doi.org/10.1109/BioRob60516.2024.10719951"),
         ],
         "abstract": [
             "Visually impaired people who do not read Braille are excluded from engaging in situations where Braille options may suffice for their Braille-literate counterparts. Braille-tip is a compact soft tactile sensor (11 mm diameter) which can be mounted on a standard pen and is designed to dynamically assist with reading and learning Braille. Fluid channels are used to transmit tactile information from 19 soft taxel membranes to a single camera. A Braille-tip prototype is fabricated using silicone elastomer and tubing. Its sensory response is calibrated to successfully detect 52 raised Braille dots on embossed cardboard, and its functionality is demonstrated by reading Braille aloud, with an 84.5% success rate when operated by hand. The compact size and dense layout of taxels over the sensor membrane means that it makes a good candidate for general high acuity, low-force tasks and demonstrates the possibility of incorporating it into items for everyday life.",
         ],
         "cite": "Jenkinson, G. P., Conn, A. T., &amp; Tzemanaki, A. (2024). Braille-Tip: Structured Small-Footprint Tactile Sensor for High Acuity Dynamic Tactile Tasks. In <em>2024 10th IEEE RAS/EMBS International Conference for Biomedical Robotics and Biomechatronics (BioRob)</em> (pp. 1611–1616). IEEE. https://doi.org/10.1109/BioRob60516.2024.10719951",
-        "note": "The published version is © IEEE. The University of Bristol's repository holds the accepted manuscript, free to read.",
+        "note": IEEE_AAM_NOTE,
     },
     {
         "slug": "iris",
@@ -124,15 +131,17 @@ PAPERS = [
         "date": "2023/08/28",
         "year": "2023",
         "doi": "10.1109/RO-MAN57019.2023.10309324",
+        "pdf": "iris.pdf",
+        "pdf_label": "Download accepted manuscript (2 MB)",
         "links": [
-            ("Free accepted manuscript (University of Bristol)", BRISTOL + "a-robotic-radial-palpation-mechanism-for-breast-examination-iris/"),
+            ("University of Bristol repository record", BRISTOL + "a-robotic-radial-palpation-mechanism-for-breast-examination-iris/"),
             ("Publisher's page (IEEE Xplore)", "https://doi.org/10.1109/RO-MAN57019.2023.10309324"),
         ],
         "abstract": [
             "In this paper we present IRIS, a manipulator that is capable of applying contact forces when interacting with an object/stimulus, in increments in the order of mN up to 6 N at 5 radial locations simultaneously. IRIS is based upon the contractual mechanism of its namesake: the iris diaphragm often found in cameras. Complete coverage of the surface of a realistic breast phantom is demonstrated using this contractual mechanism combined with control over the angle of incidence between the sensors and the stimulus using sim-to-real concepts. A significant amount of the complexity in control is outsourced to the morphology and compliance of the mechanism. The manipulator demonstrates the technological feasibility of a robotic clinical breast examination.",
         ],
         "cite": "Jenkinson, G. P., Tiemann, K., Papathanasiou, A., Bewley, J., Conn, A. T., &amp; Tzemanaki, A. (2023). A robotIc Radial palpatIon mechaniSm for breast examination (IRIS). In <em>2023 32nd IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)</em> (pp. 337–342). IEEE. https://doi.org/10.1109/RO-MAN57019.2023.10309324",
-        "note": "The published version is © IEEE. The University of Bristol's repository holds the accepted manuscript, free to read.",
+        "note": IEEE_AAM_NOTE,
     },
     {
         "slug": "acceptability-robotic-breast-examination",
@@ -242,15 +251,14 @@ PAPERS = [
         "date": "2020",
         "year": "2020",
         "doi": "10.1162/isal_a_00279",
-        "links": [
-            ("Free published version (MIT Press)", "https://doi.org/10.1162/isal_a_00279"),
-            ("Accepted manuscript (University of Bristol)", BRISTOL + "spider-a-bioinspired-swarm-algorithm-for-adaptive-risk-taking/"),
-        ],
+        "pdf": "spider.pdf",
+        "pdf_label": "Download PDF (0.7 MB)",
+        "links": [("Publisher's page (MIT Press)", "https://doi.org/10.1162/isal_a_00279")],
         "abstract": [
             "Robot swarms can solve tasks that are impossible or too hazardous for single robots. For example, following a nuclear radiation leak, a user may wish to establish a distributed communication chain that partly extends into the most dangerous areas to gather new information. The challenge is to create long chains while maintaining chain connectivity (‘connected reach’), where those at the distant end of the chain are more likely to be disconnected. Here we take the concept of dynamic ‘boldness’ levels from animal behavior (Stegodyphus social spiders) to explore such risky environments in a way that adapts to the size of the group. Boldness is implemented as a continuous variable associated with the risk appetite of individuals to explore regions more distant from a central base. We present a decentralized mechanism for robots, based on the frequency of their social interactions, to adaptively take on ‘bold’ and ‘shy’ behaviors. Using this new bioinspired algorithm, which we call SPIDER, swarms are shown to adapt rapidly to the loss of bold individuals by regenerating a suitable shy–bold distribution, with fewer bolder individuals in smaller groups. This allows them to dynamically trade-off the benefits and costs of long chains (information retrieval versus loss of robots) and demonstrates the particular advantage of this approach in hazardous or adversarial environments.",
         ],
         "cite": "Hunt, E. R., Jenkinson, G., Wilsher, M., Dettmann, C. P., &amp; Hauert, S. (2020). SPIDER: a Bioinspired Swarm Algorithm for Adaptive Risk-Taking. In <em>The 2020 Conference on Artificial Life</em> (pp. 44–51). MIT Press. https://doi.org/10.1162/isal_a_00279",
-        "note": "The published version is open access from MIT Press.",
+        "note": "© 2020 The Authors. Published by MIT Press, open access under the " + CC_BY + ". The PDF here is the published version.",
     },
     {
         "slug": "pressure-controlled-membrane",
@@ -266,15 +274,37 @@ PAPERS = [
         "date": "2020/12/03",
         "year": "2020",
         "doi": "10.1007/978-3-030-63486-5_31",
+        "pdf": "pressure-controlled-membrane.pdf",
+        "pdf_label": "Download accepted manuscript (0.5 MB)",
         "links": [
-            ("Free accepted manuscript (University of Bristol)", BRISTOL + "a-pressure-controlled-membrane-mechanism-for-optimising-haptic-se/"),
+            ("University of Bristol repository record", BRISTOL + "a-pressure-controlled-membrane-mechanism-for-optimising-haptic-se/"),
             ("Publisher's page (Springer)", "https://doi.org/10.1007/978-3-030-63486-5_31"),
         ],
         "abstract": [
             "Active-passive robotic sensors adjust their stiffness ad-hoc as is appropriate for a task. In situations where the sensor is to operate in an unpredictable environment, or where the sensor is required to work with high sensitivity over a large stiffness range, it is beneficial for the sensor to maintain a high level of sensitivity over its entire operational range. This paper presents the theoretical model for a pneumatically controlled haptic sensor which maintains optimal sensitivity over a large range of force input values.",
         ],
         "cite": "Jenkinson, G. P., Conn, A. T., &amp; Tzemanaki, A. (2020). A Pressure Controlled Membrane Mechanism for Optimising Haptic Sensing. In <em>Towards Autonomous Robotic Systems (TAROS 2020)</em>, Lecture Notes in Computer Science 12228 (pp. 299–303). Springer. https://doi.org/10.1007/978-3-030-63486-5_31",
-        "note": "The published version is © Springer Nature Switzerland AG 2020. The University of Bristol's repository holds the accepted manuscript, free to read.",
+        "note": "The PDF here is the accepted manuscript of a paper published in Towards Autonomous Robotic Systems (TAROS 2020), Lecture Notes in Computer Science 12228, © Springer Nature Switzerland AG 2020. The final authenticated version is available online at <a href=\"https://doi.org/10.1007/978-3-030-63486-5_31\">https://doi.org/10.1007/978-3-030-63486-5_31</a>.",
+    },
+    {
+        "slug": "newton-natural-philosopher",
+        "title": "Newton the Natural Philosopher: Does Newtonian Physics carry Newton’s God?",
+        "authors": [("Jenkinson", "George")],
+        "kind": "journal",
+        "venue": "AUC Undergraduate Journal of Liberal Arts & Sciences",
+        "venue_line": "<em>AUC Undergraduate Journal of Liberal Arts &amp; Sciences</em>, Open Issue, 5, 56–65, 2016.",
+        "publisher": "Amsterdam University College",
+        "volume": "5", "firstpage": "56", "lastpage": "65",
+        "date": "2016",
+        "year": "2016",
+        "pdf": "newton.pdf",
+        "pdf_label": "Download PDF (0.1 MB)",
+        "links": [("Full journal issue (AUC)", "https://aucsa.nl/wp-content/uploads/2015/11/Overrideauc-journal-open-issue-vol.-5.pdf")],
+        "abstract": [
+            "Newton’s philosophy and worldview can be seen as fundamentally different from those of Pierre-Simon Laplace, Albert Einstein, and Stephen Hawking, through a comparison of their understanding of God. An analysis of the historical context is conducive to the conjecture that Newton would be able to adapt to a contemporary setting and excel as a scholar. I argue that it is possible to separate Newton’s maths and science from his other work, insofar as his method can be abstracted from its original context. Furthermore, that this separation was made contributed to the birth of physics as a discipline in its own right, giving credence to the idea of Newton as the founder of physics. I show that it is not necessary to maintain Newton’s world view in order to understand his theories, nor was it necessary for Newton himself to hold his views in order to arrive at his non-theological conclusions. Whilst his theology may not be admissible in the scientific climate of today, his tenacity, inquisitive nature, and thorough logical approach would place him at the forefront of any modern scholastic field.",
+        ],
+        "cite": "Jenkinson, G. (2016). Newton the Natural Philosopher: Does Newtonian Physics carry Newton’s God? <em>AUC Undergraduate Journal of Liberal Arts &amp; Sciences</em>, Open Issue, 5, 56–65.",
+        "note": "An undergraduate essay. The PDF here is the essay's pages from the journal issue.",
     },
 ]
 
@@ -310,13 +340,16 @@ def build(p):
         if p.get(key):
             tags.append(meta(name, p[key]))
     tags.append(meta("citation_publisher", p["publisher"]))
-    tags.append(meta("citation_doi", p["doi"]))
+    if p.get("doi"):
+        tags.append(meta("citation_doi", p["doi"]))
     tags.append(meta("citation_language", "en"))
     tags.append(meta("citation_abstract_html_url", url))
     if p.get("pdf"):
         tags.append(meta("citation_pdf_url", "%s/papers/%s" % (SITE, p["pdf"])))
 
-    desc = "%s. %s. %s, %s. DOI %s." % (short_authors, p["title"], p["venue"], p["year"], p["doi"])
+    desc = "%s. %s. %s, %s." % (short_authors, p["title"], p["venue"], p["year"])
+    if p.get("doi"):
+        desc += " DOI %s." % p["doi"]
     if p.get("pdf"):
         desc += " Open access PDF."
 
@@ -327,6 +360,7 @@ def build(p):
         actions.append('      <a href="%s">%s</a>' % (esc(href), esc(label)))
 
     equal = '\n    <p class="small">%s</p>' % esc(p["equal"]) if p.get("equal") else ""
+    doi_line = ('<br>\n      DOI: <a href="https://doi.org/%s">%s</a>' % (p["doi"], p["doi"])) if p.get("doi") else ""
     abstract = "\n".join("    <p>%s</p>" % para for para in p["abstract"])
 
     return """<!DOCTYPE html>
@@ -359,8 +393,7 @@ def build(p):
 
     <h1>{title}</h1>
     <p class="authors">{names}</p>{equal}
-    <p class="venue">{venue_line}<br>
-      DOI: <a href="https://doi.org/{doi}">{doi}</a></p>
+    <p class="venue">{venue_line}{doi_line}</p>
 
     <div class="actions">
 {actions}
@@ -379,7 +412,7 @@ def build(p):
 </body>
 </html>
 """.format(title=esc(p["title"]), desc=esc(desc), url=url, tags="\n".join(tags), names=esc(names),
-           equal=equal, venue_line=p["venue_line"], doi=p["doi"], actions="\n".join(actions),
+           equal=equal, venue_line=p["venue_line"], doi_line=doi_line, actions="\n".join(actions),
            abstract=abstract, cite=p["cite"], note=p["note"])
 
 
